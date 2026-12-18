@@ -1,0 +1,112 @@
+/* Smart Attendance Custom Styles */
+:root {
+  --sa-primary: #0d6efd;
+  --sa-dark: #111827;
+  --sa-sidebar: #1e293b;
+}
+
+body {
+  background-color: #f4f6f9;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.sa-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sa-sidebar {
+  width: 250px;
+  background: var(--sa-sidebar);
+  color: #e2e8f0;
+  flex-shrink: 0;
+}
+
+.sa-sidebar .nav-link {
+  color: #cbd5e1;
+  border-radius: 0.5rem;
+  margin-bottom: 4px;
+  padding: 0.6rem 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sa-sidebar .nav-link:hover,
+.sa-sidebar .nav-link.active {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.sa-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sa-content {
+  padding: 1.5rem;
+  flex: 1;
+}
+
+.stat-card {
+  border: none;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+.qr-box {
+  background: #ffffff;
+  padding: 18px;
+  border-radius: 12px;
+  display: inline-block;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+}
+
+/* Student mobile bottom nav */
+.student-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border-top: 1px solid #dee2e6;
+  z-index: 1030;
+  display: flex;
+  justify-content: space-around;
+  padding: 6px 0;
+}
+
+.student-bottom-nav a {
+  text-decoration: none;
+  color: #64748b;
+  font-size: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.student-bottom-nav a.active {
+  color: var(--sa-primary);
+  font-weight: 600;
+}
+
+@media (max-width: 991.98px) {
+  .sa-sidebar {
+    display: none;
+  }
+  body.has-student-nav {
+    padding-bottom: 66px;
+  }
+}
+
+@media print {
+  .sa-sidebar, .navbar, .no-print, .student-bottom-nav {
+    display: none !important;
+  }
+  .sa-content {
+    padding: 0 !important;
+  }
+}
